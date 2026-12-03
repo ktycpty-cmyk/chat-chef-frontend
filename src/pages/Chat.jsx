@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import MessageBox from "../components/MessageBox";
 import PrevButton from "../components/PrevButton";
 import { MoonLoader } from "react-spinners";
 
-const Chat = () => {
+const Chat = ({ ingredientList }) => {
   // logic
 
   const [value, setValue] = useState("");
@@ -22,6 +22,12 @@ const Chat = () => {
     event.preventDefault();
     console.log("메시지 보내기");
   };
+
+  useEffect(() => {
+    //페이지 진입했을 때 딱 한번 실행
+    console.log("ingredientList", ingredientList);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // view
   return (

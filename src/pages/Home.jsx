@@ -1,11 +1,16 @@
 import React from "react";
 import Button from "../components/Button";
+import { useNavigate } from "react-router-dom";
 
+//12월 3일
 const Home = () => {
   // logic
 
+  const history = useNavigate();
+
   const handleStart = () => {
     console.log("info페이지로 이동");
+    history("/info");
   };
 
   // view

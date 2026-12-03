@@ -3,19 +3,50 @@ import PrevButton from "../components/PrevButton";
 import InfoInput from "../components/InfoInput";
 import AddButton from "../components/AddButton";
 import Button from "../components/Button";
+// import RankAI from "../components/RankAI";
+import { useNavigate } from "react-router-dom";
 
-const Info = () => {
+const Info = ({ sendIngredientList }) => {
   // logic
+  const history = useNavigate();
 
   // TODO: set함수 추가하기
-  const [ingredientList] = useState([]); // 사용자가 입력할 재료 목록
+  const [ingredientList, setIngredIentList] = useState([]); // 사용자가 입력할 재료 목록
 
   const addIngredient = () => {
-    console.log("재료 추가하기");
+    //새로운 input 추가
+    const id = Date.now();
+    const newItem = {
+      id: id,
+      label: `ingredient${id}`,
+      text: "재료명",
+      value: "",
+    };
+
+    setIngredIentList((prev) => [...prev, newItem]);
+  };
+
+  const handleRemove = (selectedId) => {
+    // 사용자가 클릭한 요소를 제외한 모든 아이템들의 배열
+    const filterIngredientList = ingredientList.filter(
+      (item) => item.id !== selectedId,
+    );
+
+    setIngredIentList(filterIngredientList);
+  };
+
+  const handleChange = (selectedId) => {
+    const changeList = ingredientList.map((item) =>
+      item.id === selectedId.id ? selectedId : item,
+    );
+
+    setIngredIentList(changeList);
   };
 
   const handleNext = () => {
-    console.log("chat페이지로 이동");
+    // 미션: chat페이지로 이동되게 구현하기
+    sendIngredientList(ingredientList);
+    history("/chat");
   };
 
   // view
@@ -34,13 +65,20 @@ const Info = () => {
         </div>
         {/* // TODO:Title 컴포넌트 */}
 
+        {/* <RankAI /> */}
+
         {/* START:form 영역 */}
         <div className="mt-20 overflow-auto">
           <form>
             {/* START:input 영역 */}
             <div>
               {ingredientList.map((item) => (
-                <InfoInput key={item.id} content={item} />
+                <InfoInput
+                  key={item.id}
+                  content={item}
+                  onRemove={handleRemove}
+                  onChange={handleChange}
+                />
               ))}
             </div>
             {/* END:input 영역 */}
