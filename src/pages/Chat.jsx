@@ -3,6 +3,7 @@ import MessageBox from "../components/MessageBox";
 import PrevButton from "../components/PrevButton";
 import { MoonLoader } from "react-spinners";
 
+//12월3일
 const Chat = ({ ingredientList }) => {
   // logic
 

@@ -4,6 +4,8 @@ import Home from "./pages/Home";
 import Chat from "./pages/Chat";
 import Info from "./pages/Info";
 
+
+//12월3일
 function App() {
   // logic
   const [ingredientList, setIngredIentList] = useState([]); // 사용자가 입력할 재료 목록

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 
+//12월3일 - test
 const RankAI = () => {
   // logic
   const initialAgentList = [

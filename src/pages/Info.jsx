@@ -6,6 +6,8 @@ import Button from "../components/Button";
 // import RankAI from "../components/RankAI";
 import { useNavigate } from "react-router-dom";
 
+//12월 3일
+
 const Info = ({ sendIngredientList }) => {
   // logic
   const history = useNavigate();
