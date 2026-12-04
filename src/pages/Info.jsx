@@ -6,7 +6,7 @@ import Button from "../components/Button";
 // import RankAI from "../components/RankAI";
 import { useNavigate } from "react-router-dom";
 
-//12월 3일
+//12월 3일 //12월 4일
 
 const Info = ({ sendIngredientList }) => {
   // logic
@@ -47,8 +47,20 @@ const Info = ({ sendIngredientList }) => {
 
   const handleNext = () => {
     // 미션: chat페이지로 이동되게 구현하기
-    sendIngredientList(ingredientList);
-    history("/chat");
+    const filterDataList = ingredientList.filter(
+      (item) => item.value.trim() !== "",
+    );
+
+    if (filterDataList.length) {
+      //재료 입력값이 1개 이상 있는 경우
+      //부모 페이지에 데이터 넘기기
+      sendIngredientList(ingredientList);
+      history("/chat");
+      return;
+    }
+
+    //재료 입력값이 없는 경우
+    alert("재료를 최소 1개이상 입력해 주세요");
   };
 
   // view
@@ -71,7 +83,7 @@ const Info = ({ sendIngredientList }) => {
 
         {/* START:form 영역 */}
         <div className="mt-20 overflow-auto">
-          <form>
+          <form onSubmit={(event) => event.preventDefault()}>
             {/* START:input 영역 */}
             <div>
               {ingredientList.map((item) => (
